@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Letter to Anthropic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0f0f;
+    --paper: #f2eee4;
+    --lime: #d7ff3f;
+    --coral: #ff6b57;
+    --dim: #8d8a80;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --mono: "Space Mono", ui-monospace, Menlo, monospace;
+    --sans: "Inter", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--sans); font-size: 16px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--lime); color: var(--ink); }
+
+  /* ticker */
+  .ticker { background: var(--ink); color: var(--lime); overflow: hidden; white-space: nowrap; border-bottom: 2px solid var(--ink); }
+  .ticker-track { display: inline-block; padding: 9px 0; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; animation: slide 60s linear infinite; }
+  .ticker-track span { margin: 0 18px; }
+  .ticker-track i { font-style: normal; color: var(--paper); }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+
+  .shell { display: grid; grid-template-columns: 1.1fr 1fr; min-height: calc(100vh - 38px); }
+  @media (max-width: 900px) { .shell { grid-template-columns: 1fr; } }
+
+  /* LEFT: the letter */
+  .left { padding: 56px clamp(24px, 5vw, 72px) 64px; border-right: 2px solid var(--ink); }
+  @media (max-width: 900px) { .left { border-right: 0; border-bottom: 2px solid var(--ink); padding-top: 40px; } }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; display: flex; gap: 12px; align-items: center; margin-bottom: 28px; flex-wrap: wrap; }
+  .eyebrow b { background: var(--ink); color: var(--lime); padding: 3px 8px; font-weight: 700; }
+  h1 {
+    font-family: var(--serif); font-weight: 900; font-size: clamp(44px, 7vw, 96px);
+    line-height: .94; letter-spacing: -.035em; margin: 0 0 40px;
+    font-variation-settings: "opsz" 144;
+  }
+  h1 em { font-style: italic; font-weight: 400; background: linear-gradient(transparent 62%, var(--lime) 62%, var(--lime) 92%, transparent 92%); }
+  .asks { list-style: none; margin: 0 0 44px; padding: 0; border-top: 2px solid var(--ink); }
+  .asks li { display: grid; grid-template-columns: 56px 1fr; gap: 8px 12px; padding: 16px 0; border-bottom: 1px solid var(--ink); align-items: baseline; transition: background .2s, padding .2s; }
+  .asks li:hover { background: var(--lime); padding-left: 10px; }
+  .asks .n { font-family: var(--mono); font-size: 13px; font-weight: 700; }
+  .asks .t { font-family: var(--serif); font-size: 24px; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
+  .asks .d { grid-column: 2; font-size: 15px; color: #3a3a36; }
+
+  .letter-toggle {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+    background: none; border: 2px solid var(--ink); padding: 10px 16px; cursor: pointer; color: var(--ink);
+    transition: background .15s, color .15s;
+  }
+  .letter-toggle:hover { background: var(--ink); color: var(--paper); }
+  .letter {
+    display: none; margin-top: 20px; padding: 28px; background: #fffdf7;
+    border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
+    font-family: var(--serif); font-size: 17px; line-height: 1.6; max-width: 620px;
+  }
+  .letter.open { display: block; animation: rise .35s ease; }
+  .letter p { margin: 0 0 14px; }
+  .letter p:last-child { margin: 0; }
+  .letter ul { margin: 0 0 14px; padding-left: 22px; }
+  .letter li { margin-bottom: 4px; }
+  .letter a { color: var(--ink); text-decoration-thickness: 2px; text-decoration-color: #9bbf00; text-underline-offset: 3px; }
+  .letter a:hover { background: var(--lime); }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* RIGHT: the form */
+  .right { background: var(--ink); color: var(--paper); padding: 56px clamp(24px, 5vw, 64px) 72px; }
+  .right h2 { font-family: var(--serif); font-size: 34px; font-weight: 900; letter-spacing: -.02em; margin: 0 0 6px; line-height: 1; }
+  .right .sub { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--dim); text-transform: uppercase; margin-bottom: 36px; }
+
+  .field { margin-bottom: 34px; position: relative; }
+  .field .lbl { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; }
+  .field .lbl em { font-style: normal; color: var(--dim); }
+  .field .lbl .req { color: var(--lime); }
+  .hint { font-size: 13px; color: var(--dim); margin: -4px 0 10px; }
+  .qtext { font-family: var(--serif); font-size: 20px; font-weight: 400; line-height: 1.3; margin: 0 0 12px; display: block; }
+
+  input[type=text], input[type=email], textarea {
+    width: 100%; background: transparent; border: 0; border-bottom: 2px solid #3a3a36;
+    color: var(--paper); font-family: var(--serif); font-size: 22px; padding: 8px 0; outline: none; resize: none;
+    transition: border-color .2s; border-radius: 0;
+  }
+  textarea { font-size: 18px; }
+  input::placeholder, textarea::placeholder { color: #5a5a54; font-style: italic; }
+  input:focus, textarea:focus { border-bottom-color: var(--lime); }
+
+  .tiles { display: grid; gap: 10px; }
+  .tiles.row { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 520px) { .tiles.row { grid-template-columns: 1fr; } }
+  .tile { position: relative; cursor: pointer; }
+  .tile input { position: absolute; opacity: 0; inset: 0; cursor: pointer; width: 100%; height: 100%; margin: 0; }
+  .tile span {
+    display: block; border: 2px solid #3a3a36; padding: 14px 16px; font-size: 15px;
+    transition: all .15s; height: 100%;
+  }
+  .tile:hover span { border-color: var(--paper); }
+  .tile input:focus-visible + span { outline: 2px dashed var(--lime); outline-offset: 3px; }
+  .tile input:checked + span { background: var(--lime); border-color: var(--lime); color: var(--ink); font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips .tile span { padding: 8px 14px; border-radius: 999px; font-size: 14px; }
+
+  .linkbtn { background: none; border: 0; color: var(--dim); font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; padding: 10px 0 0; display: none; text-decoration: underline; }
+  .linkbtn.show { display: inline-block; }
+  .linkbtn:hover { color: var(--paper); }
+
+  .section-rule { display: flex; align-items: center; gap: 14px; margin: 44px 0 26px; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+  .section-rule::after { content: ""; flex: 1; height: 1px; background: #3a3a36; }
+  .section-rule b { color: var(--lime); }
+
+  .check { display: grid; grid-template-columns: 28px 1fr; gap: 14px; cursor: pointer; align-items: start; border: 2px solid #3a3a36; padding: 16px; transition: border-color .15s; position: relative; }
+  .check:hover { border-color: var(--paper); }
+  .check input { position: absolute; opacity: 0; }
+  .box { width: 26px; height: 26px; border: 2px solid var(--paper); display: grid; place-items: center; transition: background .15s; }
+  .box svg { width: 16px; height: 16px; stroke: var(--ink); stroke-width: 3.5; fill: none; opacity: 0; }
+  .check input:checked ~ .box { background: var(--lime); border-color: var(--lime); }
+  .check input:checked ~ .box svg { opacity: 1; }
+  .check input:focus-visible ~ .box { outline: 2px dashed var(--lime); outline-offset: 3px; }
+  .check .ctext { font-size: 15px; line-height: 1.45; }
+
+  .err { display: none; color: var(--coral); font-family: var(--mono); font-size: 12px; letter-spacing: .04em; margin-top: 10px; }
+  .err.show { display: block; animation: shake .3s; }
+  .field.bad > .lbl, .field.bad > .qtext { color: var(--coral); }
+  .field.bad .check, .field.bad .tile span { border-color: var(--coral); }
+  .field.bad input[type=text], .field.bad input[type=email], .field.bad textarea { border-bottom-color: var(--coral); }
+  @keyframes shake { 0%,100% { transform: none; } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+  .actions { display: flex; align-items: center; gap: 18px; margin-top: 8px; flex-wrap: wrap; }
+  .btn {
+    background: var(--lime); color: var(--ink); border: 0; font-family: var(--serif); font-weight: 900; font-size: 22px;
+    padding: 16px 34px; cursor: pointer; letter-spacing: -.01em; transition: transform .12s, box-shadow .12s;
+    box-shadow: 0 0 0 var(--paper);
+  }
+  .btn:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--paper); }
+  .btn:active { transform: none; box-shadow: none; }
+  .btn .arrow { display: inline-block; margin-left: 8px; transition: transform .15s; }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  #confirm { display: none; }
+  #confirm .big { font-family: var(--serif); font-weight: 900; font-size: clamp(40px, 5vw, 64px); line-height: .95; letter-spacing: -.03em; margin: 0 0 20px; color: var(--lime); }
+  #confirm p { font-size: 17px; max-width: 460px; }
+  .receipt { border: 2px dashed #5a5a54; padding: 16px 18px; margin: 22px 0; font-family: var(--mono); font-size: 13px; line-height: 1.9; max-width: 460px; }
+  .receipt span { color: var(--dim); }
+  .navlink { background: none; border: 0; border-bottom: 2px solid var(--ink); font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; padding: 0 0 1px; color: var(--ink); }
+  .navlink:hover { background: var(--lime); }
+  .btn.ghost { background: transparent; color: var(--paper); border: 2px solid var(--paper); font-size: 18px; padding: 12px 24px; }
+
+  /* BOARD */
+  #board { display: none; background: var(--paper); padding: 48px clamp(20px, 5vw, 72px) 80px; min-height: calc(100vh - 38px);
+    background-image: radial-gradient(#d9d3c4 1px, transparent 1px); background-size: 22px 22px; }
+  #board .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+  #board h2 { font-family: var(--serif); font-weight: 900; font-size: clamp(44px, 8vw, 104px); line-height: .9; letter-spacing: -.04em; margin: 0 0 10px; }
+  #board h2 em { font-weight: 400; background: linear-gradient(transparent 62%, var(--lime) 62%, var(--lime) 92%, transparent 92%); }
+  #board .lede { font-size: 17px; max-width: 560px; margin: 0 0 26px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 34px; }
+  .filters button { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; border: 2px solid var(--ink); background: transparent; padding: 7px 14px; cursor: pointer; border-radius: 999px; color: var(--ink); }
+  .filters button.on, .filters button:hover { background: var(--ink); color: var(--lime); }
+  .notes { columns: 3 280px; column-gap: 26px; }
+  .note { break-inside: avoid; margin: 0 0 30px; padding: 26px 22px 20px; background: #fffdf7; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); position: relative; transition: transform .2s; }
+  .note:hover { transform: rotate(0deg) translateY(-4px) !important; }
+  .note::before { content: ""; position: absolute; top: -10px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--coral); border: 2px solid var(--ink); }
+  .note.lime { background: var(--lime); }
+  .note.ink { background: var(--ink); color: var(--paper); box-shadow: 6px 6px 0 var(--coral); }
+  .note .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; opacity: .7; }
+  .note .txt { font-family: var(--serif); font-size: 19px; line-height: 1.35; margin: 0 0 14px; }
+  .note .who { font-family: var(--mono); font-size: 12px; }
+  .note .new { position: absolute; top: -12px; right: 12px; background: var(--ink); color: var(--lime); font-family: var(--mono); font-size: 11px; letter-spacing: .12em; padding: 3px 8px; transform: rotate(3deg); }
+  .sample-tag { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #6b675c; margin: -14px 0 26px; }
+  .stamp { display: inline-block; font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; border: 2px solid var(--lime); color: var(--lime); padding: 4px 10px; transform: rotate(-3deg); margin-bottom: 22px; }
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker"></div>
+</div>
+
+<div class="shell">
+
+  <!-- LEFT: THE LETTER -->
+  <section class="left">
+    <div class="eyebrow"><b>OPEN LETTER</b><span id="eyebrow-text"></span><button type="button" class="navlink" id="open-board">The board →</button></div>
+    <h1 id="f-title"></h1>
+    <ol class="asks" id="f-asks"></ol>
+
+    <button type="button" class="letter-toggle" id="toggle">Read the full letter +</button>
+    <div class="letter" id="f-letter"></div>
+  </section>
+
+  <!-- RIGHT: THE FORM -->
+  <section class="right">
+
+    <form id="form" novalidate>
+      <h2>Add your name.</h2>
+      <div class="sub">Takes about a minute</div>
+
+      <div class="field" data-q="name">
+        <div class="lbl"><label for="name">Name</label><em>optional</em></div>
+        <input type="text" id="name" placeholder="First and last, or just first" autocomplete="off">
+        <div class="err" id="name-err">You chose to print your name. Add it here.</div>
+      </div>
+
+      <div class="field" data-q="choice">
+        <div class="lbl"><span>How should we list you?</span><span class="req">required</span></div>
+        <div class="tiles row">
+          <label class="tile"><input type="radio" name="choice" value="print"><span>Print my name on the letter</span></label>
+          <label class="tile"><input type="radio" name="choice" value="count"><span>Count me without my name</span></label>
+        </div>
+        <button type="button" class="linkbtn" id="choice-clear">Clear</button>
+        <div class="err" id="choice-err">Pick one to continue.</div>
+      </div>
+
+      <div class="field" data-q="email">
+        <div class="lbl"><label for="email">Email</label><em>optional</em></div>
+        <div class="hint">Only if you want to hear when the letter is sent.</div>
+        <input type="email" id="email" placeholder="you@example.com" autocomplete="off">
+        <div class="err" id="email-err">That doesn't look like an email address.</div>
+      </div>
+
+      <div class="section-rule"><b>3 questions</b> answer at least one</div>
+      <div class="err" id="atleast-err" style="margin: -10px 0 22px;">Answer at least one of these three before you sign.</div>
+
+      <div class="field" data-q="q1">
+        <label class="qtext" for="q1" id="q1-label"></label>
+        <textarea id="q1" rows="2" placeholder="Type here…"></textarea>
+      </div>
+
+      <div class="field" data-q="q2">
+        <label class="qtext" for="q2" id="q2-label"></label>
+        <textarea id="q2" rows="2" placeholder="Type here…"></textarea>
+      </div>
+
+      <div class="field" data-q="q3">
+        <label class="qtext" for="q3" id="q3-label"></label>
+        <textarea id="q3" rows="2" placeholder="Type here…"></textarea>
+      </div>
+
+      <div class="field" data-q="share">
+        <label class="check">
+          <input type="checkbox" id="share">
+          <span class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+          <span class="ctext">Post my answers to the board. <em style="color:var(--dim)">Optional. Your name shows only if you chose to print it.</em></span>
+        </label>
+      </div>
+
+      <div class="section-rule"><b>Before you sign</b></div>
+
+      <div class="field" data-q="consent">
+        <label class="check">
+          <input type="checkbox" id="consent">
+          <span class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+          <span class="ctext">I understand I can withdraw before December 8 and cannot recall the copy once sent.</span>
+        </label>
+        <div class="err" id="consent-err">You need to check this to sign.</div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn">Sign the letter<span class="arrow">→</span></button>
+      </div>
+    </form>
+
+    <div id="confirm">
+      <div class="stamp">Signed</div>
+      <h2 class="big">You're on the letter.</h2>
+      <p id="confirm-main"></p>
+      <div class="receipt" id="confirm-summary"></div>
+      <p id="confirm-withdraw"></p>
+      <div class="actions">
+        <button type="button" class="btn" id="to-board" style="font-size:18px;padding:12px 24px;">See the board →</button>
+        <button type="button" class="btn ghost" id="again">Sign for someone else</button>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<!-- THE BOARD -->
+<section id="board">
+  <div class="top"><button type="button" class="navlink" id="back">← Back to the letter</button></div>
+  <h2>The <em>board</em></h2>
+  <p class="lede">What signers had to say about AI ethics, their futures, and regulation. Pinned up for everyone to read.</p>
+  <div class="sample-tag">Sample answers</div>
+  <div class="filters" id="filters"></div>
+  <div class="notes" id="notes"></div>
+</section>
+
+<script>
+/* ================= CONFIG: edit wording here ================= */
+const CONFIG = {
+  title: "Who does the <em>human work</em> behind Claude?",
+  eyebrow: "To Anthropic · Sending December 8",
+  asks: [
+    ["01", "Who does the work.", "Who labels, filters and moderates the data behind Claude?"],
+    ["02", "Which vendors.", "Which outsourcing companies does Anthropic use for this work?"],
+    ["03", "What conditions.", "What are the pay, support and working conditions for those workers?"]
+  ],
+  sendDate: "December 8",
+  // Swap this for a real email or handle before sharing:
+  withdrawContact: "Finley, Ellia, or Donny (add your email or handle here)",
+  letter: [
+    "Dear Anthropic,",
+    "We are three Parsons students, curious about how your data is annotated and moderated. We have reason to believe that Anthropic is contracting overseas workers to do its dirty work from sources such as <a href=\"https://time.com/6247678/openai-chatgpt-kenya-workers/\" target=\"_blank\" rel=\"noopener\">Time</a>, <a href=\"https://equidem.org/\" target=\"_blank\" rel=\"noopener\">Equidem</a>, and <a href=\"https://data-workers.org/how-to-dwi/\" target=\"_blank\" rel=\"noopener\">Data Workers Inquiry</a>.",
+    "We are aware that data annotators and content moderators are outsourced through vendors in places like Nairobi. In addition, we are appalled by the modern-day slavery that occurs within this job. Being exposed to extremely graphic, violent, and abusive content for hours on end with little pay is not only wrong but abhorrent.",
+    "As a company that prides itself on being a “safety-first frontier AI builder,” we believe that you are obstructing your own mission. In light of this, we want the information exposed. The following is what we hope to learn:",
+    "<ul><li>Who is the vendor supplying these data workers?</li><li>How much are they paid?</li><li>How many hours do they work?</li><li>What are their contracts?</li><li>What do they receive in benefits?</li></ul>",
+    "We have acquired many supporters of this inquiry; their signatures are attached to this email via the Google Doc.",
+    "Thank you for your time.",
+    "Sincerely,<br>Finley, Ellia, &amp; Daiichiro"
+  ],
+  q1: { label: "What's your stance on AI ethics?" },
+  q2: { label: "How do you think AI is going to affect your future?" },
+  q3: { label: "What kind of regulation do you think is necessary for the future of AI?" }
+};
+
+/* ================= build page ================= */
+const $ = id => document.getElementById(id);
+$("f-title").innerHTML = CONFIG.title;
+$("eyebrow-text").textContent = CONFIG.eyebrow;
+CONFIG.asks.forEach(([n, t, d]) => {
+  const li = document.createElement("li");
+  li.innerHTML = '<span class="n"></span><span class="t"></span><span class="d"></span>';
+  li.querySelector(".n").textContent = n;
+  li.querySelector(".t").textContent = t;
+  li.querySelector(".d").textContent = d;
+  $("f-asks").appendChild(li);
+});
+$("f-letter").innerHTML = CONFIG.letter.map(p => p.startsWith("<ul") ? p : "<p>" + p + "</p>").join("");
+
+const words = ["Who does the work", "Which vendors", "What conditions", "Sending " + CONFIG.sendDate];
+const one = words.map(w => "<span>" + w + "</span><i>✺</i>").join("");
+$("ticker").innerHTML = one.repeat(12);
+
+$("toggle").addEventListener("click", () => {
+  const open = $("f-letter").classList.toggle("open");
+  $("toggle").textContent = open ? "Close the letter −" : "Read the full letter +";
+});
+
+function tiles(name, opts, host) {
+  opts.forEach(o => {
+    const l = document.createElement("label");
+    l.className = "tile";
+    l.innerHTML = '<input type="radio" name="' + name + '"><span></span>';
+    l.querySelector("input").value = o;
+    l.querySelector("span").textContent = o;
+    host.appendChild(l);
+  });
+}
+$("q1-label").textContent = CONFIG.q1.label;
+$("q2-label").textContent = CONFIG.q2.label;
+$("q3-label").textContent = CONFIG.q3.label;
+
+/* ================= the board (example notes + anything posted this visit) ================= */
+const SAMPLES = [
+  { q: "q1", who: "Anonymous signer", text: "I think it's fine to use AI as long as the people behind it aren't invisible. Right now they are." },
+  { q: "q3", who: "Maya", text: "Companies should have to publish who labels their data and what they pay. Just basic transparency." },
+  { q: "q2", who: "Anonymous signer", text: "It'll change how I work for sure. I just want to know what I'm benefiting from." },
+  { q: "q1", who: "Theo", text: "Ethics isn't a feature you add at the end. It's who got paid and who got hurt along the way." },
+  { q: "q3", who: "Anonymous signer", text: "Worker protections, copyright rules and environmental limits, all three. Not one or the other." },
+  { q: "q2", who: "Jordan", text: "Honestly I'm nervous. I'm studying design and half my feed is AI images already." },
+  { q: "q1", who: "Anonymous signer", text: "I never thought about who cleans the data until this letter. That's kind of the point, right?" },
+  { q: "q3", who: "Priya", text: "If a company profits from moderated content, it should be accountable for the moderators' wellbeing." },
+  { q: "q2", who: "Anonymous signer", text: "I'll keep using it, but I'm going to ask more questions about where it comes from." }
+];
+const posted = [];
+const QKEYS = ["q1", "q2", "q3"];
+const TAGS = { q1: "AI ethics", q2: "My future", q3: "Regulation" };
+let boardFilter = "all";
+
+function renderBoard() {
+  const f = $("filters");
+  f.innerHTML = "";
+  [["all", "All"], ["q1", TAGS.q1], ["q2", TAGS.q2], ["q3", TAGS.q3]].forEach(([k, label]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = label;
+    if (boardFilter === k) b.className = "on";
+    b.addEventListener("click", () => { boardFilter = k; renderBoard(); });
+    f.appendChild(b);
+  });
+  const rots = [-1.6, 1.1, -.6, 1.8, -1.2, .7, -1.9, 1.4];
+  const kinds = ["", "lime", "", "ink", "", "", "lime", ""];
+  const notes = $("notes");
+  notes.innerHTML = "";
+  const all = posted.map(p => ({ ...p, isNew: true })).concat(SAMPLES);
+  all.filter(n => boardFilter === "all" || n.q === boardFilter).forEach((n, i) => {
+    const d = document.createElement("div");
+    d.className = "note " + (n.isNew ? "lime" : kinds[i % kinds.length]);
+    d.style.transform = "rotate(" + rots[i % rots.length] + "deg)";
+    const tag = document.createElement("div"); tag.className = "tag"; tag.textContent = TAGS[n.q];
+    const txt = document.createElement("p"); txt.className = "txt"; txt.textContent = "“" + n.text + "”";
+    const who = document.createElement("div"); who.className = "who"; who.textContent = "— " + n.who;
+    d.append(tag, txt, who);
+    if (n.isNew) { const nw = document.createElement("div"); nw.className = "new"; nw.textContent = "JUST POSTED"; d.appendChild(nw); }
+    notes.appendChild(d);
+  });
+}
+function showBoard() {
+  document.querySelector(".shell").style.display = "none";
+  $("board").style.display = "block";
+  renderBoard();
+  window.scrollTo({ top: 0 });
+}
+function showLetter() {
+  $("board").style.display = "none";
+  document.querySelector(".shell").style.display = "grid";
+  window.scrollTo({ top: 0 });
+}
+$("open-board").addEventListener("click", showBoard);
+$("to-board").addEventListener("click", showBoard);
+$("back").addEventListener("click", showLetter);
+
+/* ================= behavior (nothing is stored or sent) ================= */
+const form = $("form");
+const val = n => (form.querySelector('input[name="' + n + '"]:checked') || {}).value || "";
+const field = q => form.querySelector('[data-q="' + q + '"]');
+
+function setErr(q, errId, show) {
+  field(q).classList.toggle("bad", show);
+  $(errId).classList.toggle("show", show);
+}
+
+[["choice", "choice-clear"]].forEach(([n, id]) => {
+  form.querySelectorAll('input[name="' + n + '"]').forEach(r =>
+    r.addEventListener("change", () => $(id).classList.add("show")));
+  $(id).addEventListener("click", () => {
+    form.querySelectorAll('input[name="' + n + '"]').forEach(r => r.checked = false);
+    $(id).classList.remove("show");
+  });
+});
+
+function validate() {
+  let first = null;
+  const flag = el => { if (!first) first = el; };
+
+  const choice = val("choice");
+  setErr("choice", "choice-err", !choice);
+  if (!choice) flag(field("choice"));
+
+  const nameMissing = choice === "print" && !$("name").value.trim();
+  setErr("name", "name-err", nameMissing);
+  if (nameMissing) flag(field("name"));
+
+  const email = $("email").value.trim();
+  const badEmail = !!email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  setErr("email", "email-err", badEmail);
+  if (badEmail) flag(field("email"));
+
+  const answered = !!($("q1").value.trim() || $("q2").value.trim() || $("q3").value.trim());
+  $("atleast-err").classList.toggle("show", !answered);
+  ["q1", "q2", "q3"].forEach(q => field(q).classList.toggle("bad", !answered));
+  if (!answered) flag($("atleast-err"));
+
+  const consent = $("consent").checked;
+  setErr("consent", "consent-err", !consent);
+  if (!consent) flag(field("consent"));
+
+  return first;
+}
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const bad = validate();
+  if (bad) { bad.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+
+  const choice = val("choice");
+  const name = $("name").value.trim();
+  const email = $("email").value.trim();
+
+  $("confirm-main").textContent = choice === "print"
+    ? "Your name will be printed on the letter to Anthropic."
+    : "You're counted as a signer, without your name.";
+
+  const rows = [
+    ["Listed as", choice === "print" ? name : "Anonymous signer"],
+    ["Updates", email ? "we'll email you when it's sent" : "none requested"],
+    ["Letter sends", CONFIG.sendDate]
+  ];
+  $("confirm-summary").innerHTML = "";
+  rows.forEach(([k, v]) => {
+    const d = document.createElement("div");
+    const s = document.createElement("span");
+    s.textContent = k + " — ";
+    d.appendChild(s);
+    d.appendChild(document.createTextNode(v));
+    $("confirm-summary").appendChild(d);
+  });
+
+  if ($("share").checked) {
+    const who = choice === "print" ? name.split(/\s+/)[0] : "Anonymous signer";
+    QKEYS.forEach(q => {
+      const t = $(q).value.trim();
+      if (t) posted.unshift({ q, who, text: t });
+    });
+  }
+
+  $("confirm-withdraw").textContent =
+    "Changed your mind? You can withdraw before " + CONFIG.sendDate + " by contacting " + CONFIG.withdrawContact +
+    ". Once the letter is sent, we can remove you from every copy we control, but we can't recall the copy Anthropic holds.";
+
+  form.style.display = "none";
+  $("confirm").style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+$("again").addEventListener("click", () => {
+  form.reset();
+  form.querySelectorAll(".field").forEach(f => f.classList.remove("bad"));
+  form.querySelectorAll(".err, .linkbtn").forEach(e => e.classList.remove("show"));
+  $("confirm").style.display = "none";
+  form.style.display = "block";
+  window.scrollTo({ top: 0 });
+});
+
+form.addEventListener("input", () => {
+  if (val("choice")) setErr("choice", "choice-err", false);
+  if ($("consent").checked) setErr("consent", "consent-err", false);
+  if ($("q1").value.trim() || $("q2").value.trim() || $("q3").value.trim()) {
+    $("atleast-err").classList.remove("show");
+    ["q1", "q2", "q3"].forEach(q => field(q).classList.remove("bad"));
+  }
+});
+</script>
+</body>
+</html>
