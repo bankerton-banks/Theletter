@@ -290,7 +290,7 @@
 <section id="board">
   <div class="top"><button type="button" class="navlink" id="back">← Back to the letter</button></div>
   <h2>The <em>board</em></h2>
-  <p class="lede">What signers had to say about AI ethics, their futures, and regulation. Pinned up for everyone to read.</p>
+  <p class="lede">What signers had to say about AI ethics and the workers behind it. Pinned up for everyone to read.</p>
   <div class="sample-tag">Sample answers</div>
   <div class="filters" id="filters"></div>
   <div class="notes" id="notes"></div>
@@ -320,8 +320,8 @@ const CONFIG = {
     "Sincerely,<br>Finley, Ellia, &amp; Daiichiro"
   ],
   q1: { label: "What's your stance on AI ethics?" },
-  q2: { label: "How do you think AI is going to affect your future?" },
-  q3: { label: "What kind of regulation do you think is necessary for the future of AI?" }
+  q2: { label: "What do you know about the invisible workers behind AI?" },
+  q3: { label: "How would it change your opinion of AI if you knew the people who moderate and annotate the data were being exploited?" }
 };
 
 /* ================= build page ================= */
@@ -364,18 +364,18 @@ $("q3-label").textContent = CONFIG.q3.label;
 /* ================= the board (example notes + anything posted this visit) ================= */
 const SAMPLES = [
   { q: "q1", who: "Anonymous signer", text: "I think it's fine to use AI as long as the people behind it aren't invisible. Right now they are." },
-  { q: "q3", who: "Maya", text: "Companies should have to publish who labels their data and what they pay. Just basic transparency." },
-  { q: "q2", who: "Anonymous signer", text: "It'll change how I work for sure. I just want to know what I'm benefiting from." },
+  { q: "q3", who: "Maya", text: "I'd trust it a lot less. It's hard to call something helpful if people are hurt making it." },
+  { q: "q2", who: "Anonymous signer", text: "Not much, honestly. I figured the models just learned on their own." },
   { q: "q1", who: "Theo", text: "Ethics isn't a feature you add at the end. It's who got paid and who got hurt along the way." },
-  { q: "q3", who: "Anonymous signer", text: "Worker protections, copyright rules and environmental limits, all three. Not one or the other." },
-  { q: "q2", who: "Jordan", text: "Honestly I'm nervous. I'm studying design and half my feed is AI images already." },
+  { q: "q3", who: "Anonymous signer", text: "I'd probably still use it, but I'd want the company to prove conditions are better." },
+  { q: "q2", who: "Jordan", text: "I know people label images and text, but I couldn't tell you who they are or what they're paid." },
   { q: "q1", who: "Anonymous signer", text: "I never thought about who cleans the data until this letter. That's kind of the point, right?" },
-  { q: "q3", who: "Priya", text: "If a company profits from moderated content, it should be accountable for the moderators' wellbeing." },
-  { q: "q2", who: "Anonymous signer", text: "I'll keep using it, but I'm going to ask more questions about where it comes from." }
+  { q: "q3", who: "Priya", text: "It would make me pick tools based on how they treat workers, if that information were public." },
+  { q: "q2", who: "Anonymous signer", text: "I've heard moderators have to look at really disturbing content so the rest of us don't." }
 ];
 const posted = [];
 const QKEYS = ["q1", "q2", "q3"];
-const TAGS = { q1: "AI ethics", q2: "My future", q3: "Regulation" };
+const TAGS = { q1: "AI ethics", q2: "Invisible workers", q3: "Changing minds" };
 let boardFilter = "all";
 
 function renderBoard() {
